@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>English Practice</title>
+</head>
+<body>
+    <h2>Daily English Practice</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Check</button>
+    </form>
+
+    {% if corrected %}
+        <h3>Corrected Sentence:</h3>
+        <p>{{ corrected }}</p>
+        <p>Mistakes Count: {{ mistakes }}</p>
+    {% endif %}
+</body>
+</html>
